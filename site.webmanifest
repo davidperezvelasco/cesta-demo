@@ -17,13 +17,13 @@
     {
       "name": "La lista de la semana",
       "short_name": "La lista",
-      "url": "./#/compra/listas",
+      "url": "./compra/listas",
       "icons": [{ "src": "icono-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Buscar productos",
       "short_name": "Buscar",
-      "url": "./#/compra",
+      "url": "./explorar",
       "icons": [{ "src": "icono-192.png", "sizes": "192x192" }]
     }
   ],

@@ -17,7 +17,8 @@
  *     escribe al construir.* *Al activarse, **borra las caches que no son la suya**: asi no se queda
  *     el armazon viejo sirviendo para siempre.* *Y no se hace `skipWaiting` a la fuerza: una version
  *     nueva espera a que se cierren las pestanas, para no cambiar la app bajo los pies de quien esta
- *     en el pasillo.*
+ *     en el pasillo.* *La pantalla avisa de que hay version nueva y, si se pulsa «Recargar», manda
+ *     `SKIP_WAITING` a este trabajador.*
  *
  *  *Lo que NO hace: no intercepta escrituras, no encola nada y no duplica la cola de cambios de la
  *  lista.* *Esa cola ya existe en la aplicacion (`networkMode: 'always'`) y es la que sabe reenviar lo
@@ -75,6 +76,10 @@ self.addEventListener('install', (evento) => {
   );
 });
 
+self.addEventListener('message', (evento) => {
+  if (evento.data && evento.data.type === 'SKIP_WAITING') self.skipWaiting()
+})
+
 self.addEventListener('activate', (evento) => {
   evento.waitUntil(
     caches
@@ -102,7 +107,7 @@ self.addEventListener('fetch', (evento) => {
   if (url.origin !== self.location.origin) return;
 
   // *** LA API NUNCA SE CACHEA. *** *Un precio guardado es un precio que miente.*
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return;
 
   // *Navegacion: se sirve el armazon guardado y, si no esta, se pide.*
   if (peticion.mode === 'navigate') {
